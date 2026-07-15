@@ -1,9 +1,9 @@
 ---
-name: build-personality-profile
-description: Build, explain, compare, or update an evidence-based personality profile from user-provided conversation excerpts and optional IPIP-50 self-report responses. Use when Codex is asked to infer personality patterns, create a Big Five profile, compare dialogue evidence with questionnaire results, track personality hypotheses over time, or provide an explicitly requested informal four-letter preference approximation. Keep results non-diagnostic, context-aware, uncertainty-calibrated, and unsuitable for high-stakes decisions.
+name: xhs-mbti-skill
+description: Build, explain, compare, or update an evidence-based personality profile in Chinese or English from user-provided conversation excerpts and optional IPIP-50 self-report responses. Use when Codex is asked to infer personality patterns, create a Big Five profile, compare dialogue evidence with questionnaire results, track personality hypotheses over time, or provide an explicitly requested informal MBTI-style four-letter approximation. Keep results non-diagnostic, context-aware, uncertainty-calibrated, and unsuitable for high-stakes decisions.
 ---
 
-# Build Personality Profile
+# XHS MBTI Skill
 
 Create an auditable evidence profile, not a personality verdict. Treat conversation observations as exploratory hypotheses rather than psychometric scores.
 
@@ -15,6 +15,13 @@ Create an auditable evidence profile, not a personality verdict. Treat conversat
 - **Profile update**: preserve previous evidence, uncertainty, contradictions, and user corrections; explain why an estimate changed.
 
 Use [personality-profile.schema.json](personality-profile.schema.json) whenever creating a persistent JSON profile.
+
+## Match the user's language
+
+- Respond in the language the user explicitly requests; otherwise follow the language of the user's prompt.
+- Support Chinese conversation evidence, explanations, follow-up questions, and narrative reports directly.
+- Keep JSON property names and official IPIP factor labels in English so saved profiles remain interoperable.
+- When translating the public-domain IPIP items for administration, state that the wording is a working translation unless a named validated translation is supplied. Do not claim cross-language normative equivalence.
 
 ## Build the evidence chain
 
