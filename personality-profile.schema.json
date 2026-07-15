@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence-based personality profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_scope",
+    "dimensions",
+    "evidence",
+    "limitations",
+    "user_corrections",
+    "safety"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "profile_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subject", "created_at", "source_scope", "consent_scope"],
+      "properties": {
+        "subject": {"type": "string", "minLength": 1},
+        "created_at": {"type": "string", "format": "date-time"},
+        "source_scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "consent_scope": {"type": "string", "minLength": 1}
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "openness_intellect",
+        "conscientiousness",
+        "extraversion",
+        "agreeableness",
+        "emotional_stability"
+      ],
+      "properties": {
+        "openness_intellect": {"$ref": "#/$defs/dimension"},
+        "conscientiousness": {"$ref": "#/$defs/dimension"},
+        "extraversion": {"$ref": "#/$defs/dimension"},
+        "agreeableness": {"$ref": "#/$defs/dimension"},
+        "emotional_stability": {"$ref": "#/$defs/dimension"}
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "questionnaire": {"$ref": "#/$defs/questionnaire"},
+    "four_letter_approximation": {"$ref": "#/$defs/fourLetter"},
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "user_corrections": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["non_diagnostic", "high_stakes_use_prohibited", "disclaimer"],
+      "properties": {
+        "non_diagnostic": {"const": true},
+        "high_stakes_use_prohibited": {"const": true},
+        "disclaimer": {"type": "string", "minLength": 20}
+      }
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "estimate",
+        "confidence",
+        "evidence_for",
+        "evidence_against",
+        "missing_evidence",
+        "alternative_explanations"
+      ],
+      "properties": {
+        "estimate": {
+          "enum": ["insufficient", "low", "mixed", "moderate", "high"]
+        },
+        "confidence": {"enum": ["low", "medium", "high"]},
+        "evidence_for": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^E[0-9]+$"}
+        },
+        "evidence_against": {
+          "type": "array",
+          "items": {"type": "string", "pattern": "^E[0-9]+$"}
+        },
+        "missing_evidence": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "alternative_explanations": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "summary", "source_locator", "context", "role", "state_or_trait"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^E[0-9]+$"},
+        "summary": {"type": "string", "minLength": 1},
+        "source_locator": {"type": "string", "minLength": 1},
+        "context": {"type": "string", "minLength": 1},
+        "role": {"type": "string", "minLength": 1},
+        "state_or_trait": {
+          "enum": ["observed-state", "role-pattern", "trait-candidate", "counterevidence"]
+        }
+      }
+    },
+    "questionnaire": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instrument", "provenance", "license", "item_count", "factor_scores"],
+      "properties": {
+        "instrument": {
+          "const": "50-item IPIP representation of Goldberg (1992) Big-Five factor markers"
+        },
+        "provenance": {"const": "self-report"},
+        "license": {"const": "public-domain"},
+        "item_count": {"const": 50},
+        "factor_scores": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "Extraversion",
+            "Agreeableness",
+            "Conscientiousness",
+            "Emotional Stability",
+            "Intellect/Imagination"
+          ],
+          "properties": {
+            "Extraversion": {"type": "integer", "minimum": 10, "maximum": 50},
+            "Agreeableness": {"type": "integer", "minimum": 10, "maximum": 50},
+            "Conscientiousness": {"type": "integer", "minimum": 10, "maximum": 50},
+            "Emotional Stability": {"type": "integer", "minimum": 10, "maximum": 50},
+            "Intellect/Imagination": {"type": "integer", "minimum": 10, "maximum": 50}
+          }
+        }
+      }
+    },
+    "fourLetter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "confidence", "disclaimer"],
+      "properties": {
+        "value": {"type": "string", "pattern": "^[IEX][NSX][TFX][JPX](-like)?$"},
+        "confidence": {"enum": ["low", "medium"]},
+        "disclaimer": {"type": "string", "minLength": 20}
+      }
+    }
+  }
+}
