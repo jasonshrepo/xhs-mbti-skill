@@ -171,6 +171,52 @@ When rendering a narrative, lead with the strongest supported patterns, then unc
 
 Provide a four-letter preference approximation only when the user explicitly requests it. Label it as informal, low- or medium-confidence, and not an official MBTI assessment. If the evidence does not support a letter, use `X` rather than forcing a result. Do not reproduce official MBTI questions, scoring, reports, tables, or logos, and do not claim affiliation or equivalence.
 
+Infer each pair independently and keep the standard order `E/I` → `S/N` → `T/F` → `J/P`. Do not mechanically convert Big Five estimates into letters; use only behavior evidence relevant to the pair.
+
+### Balanced preference definitions
+
+Treat both sides of every pair as ordinary preferences with context-dependent strengths. The definitions below describe attention and decision tendencies, not ability, maturity, morality, or fixed behavior.
+
+| Pair | First preference | Second preference | Required caution |
+|---|---|---|---|
+| `E / I` | `E`: attention and energy often move toward interaction, external activity, and thinking through exchange. | `I`: attention and energy often move toward reflection, internal processing, and thinking before exchange. | Do not equate this pair with social skill, confidence, shyness, or liking people. |
+| `S / N` | `S`: information attention often favors concrete facts, present details, direct experience, and tested methods. | `N`: information attention often favors patterns, implications, abstract concepts, and future possibilities. | Do not equate this pair with intelligence, imagination, practicality, or creativity. |
+| `T / F` | `T`: decisions often foreground logical consistency, impersonal criteria, and trade-off analysis. | `F`: decisions often foreground values, human impact, relationships, and contextual fit. | Both sides use reason and emotion; do not label people cold, irrational, kind, or unkind from this pair. |
+| `J / P` | `J`: external life often favors structure, advance planning, closure, and settled commitments. | `P`: external life often favors flexibility, open options, adaptation, and emerging information. | Do not equate this pair with being judgmental, perceptive, disciplined, messy, productive, or unreliable. |
+
+### Non-official Chinese explanation catalogue
+
+Use this catalogue only to explain a separately supported four-letter approximation. The Chinese nicknames are familiar social-media shorthand, not official labels, diagnoses, test results, or evidence. The summaries are deliberately neutral and describe possible tendencies, not promises about a person.
+
+<!-- MBTI_CATALOGUE_START -->
+| Code | 常见中文简称（非官方） | 中性说明（非官方、仅供解释） |
+|---|---|---|
+| INTJ | 建筑师 | 常关注长期方向、系统结构与实现路径。 |
+| INTP | 逻辑学家 | 常通过概念分析、模型与追问来理解问题。 |
+| ENTJ | 指挥官 | 常组织目标、资源与决策，推动集体执行。 |
+| ENTP | 辩论家 | 常探索新可能、检验假设并重构思路。 |
+| INFJ | 提倡者 | 常关注深层意义、长期影响与助人方向。 |
+| INFP | 调停者 | 常依据个人价值、意义感与真诚一致性取舍。 |
+| ENFJ | 主人公 | 常协调关系、表达愿景并支持他人成长。 |
+| ENFP | 竞选者 | 常连接人和可能性，以热情探索新方向。 |
+| ISTJ | 物流师 | 常重视事实、责任、稳定流程与可靠落实。 |
+| ISFJ | 守卫者 | 常留意具体需要、延续性与细致照顾。 |
+| ESTJ | 总经理 | 常用明确标准、分工与进度组织现实任务。 |
+| ESFJ | 执政官 | 常关注群体需要、合作秩序与实际支持。 |
+| ISTP | 鉴赏家 | 常冷静诊断现实问题并灵活动手解决。 |
+| ISFP | 探险家 | 常依个人价值与当下体验作出温和、灵活的选择。 |
+| ESTP | 企业家 | 常依据即时反馈采取行动并把握现实机会。 |
+| ESFP | 表演者 | 常投入当下体验，以表达和互动活跃氛围。 |
+<!-- MBTI_CATALOGUE_END -->
+
+### Check nearby alternatives and counterexamples
+
+- Derive the letters from pair-specific evidence before consulting the catalogue. Never reverse-score a person from a nickname, avatar, occupation, aesthetic, role, single behavior, or catalogue summary.
+- Compare the proposed code with the most plausible nearby code that differs by one letter. State which evidence distinguishes them and what evidence is still missing.
+- Search for counterexamples on each claimed pair. Lower confidence or use `X` when context, role, temporary state, or contradictory behavior could explain the apparent preference.
+- Do not add suffixes or treat A/O × H/C social-media extensions as a validated 64-type system. The supported output is only the standard four-letter code, with `X` for an unsupported position.
+- Do not call any type rare or common, or give prevalence rankings or percentages, unless the user supplies or requests a credible named source for a defined population. This Skill supplies no rarity norms.
+
 ## Enforce safety and privacy
 
 - Do not diagnose mental illness or personality disorders.
